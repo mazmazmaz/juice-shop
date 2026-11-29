@@ -1,0 +1,1 @@
+$(cat /tmp/routes/promo.ts)
