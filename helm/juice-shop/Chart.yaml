@@ -1,0 +1,14 @@
+apiVersion: v2
+name: juice-shop
+description: Custom OWASP Juice Shop with advanced vulnerabilities (ReDoS and more)
+type: application
+version: 0.1.0
+appVersion: "custom"
+keywords:
+  - owasp
+  - juice-shop
+  - security
+  - ctf
+maintainers:
+  - name: mazmazmaz
+    url: https://github.com/mazmazmaz
