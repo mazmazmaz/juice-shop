@@ -2,6 +2,10 @@
 
 Multi-replica Helm chart for the customized OWASP Juice Shop (with advanced vulnerabilities such as ReDoS).
 
+## Architecture
+
+See the full lab topology diagram: [docs/architecture.md](docs/architecture.md)
+
 ## Prerequisites
 
 - Kubernetes 1.19+
