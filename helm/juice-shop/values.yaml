@@ -1,0 +1,41 @@
+replicaCount: 3
+
+image:
+  repository: bkimminich/juice-shop
+  tag: latest
+  pullPolicy: IfNotPresent
+  # Override with your custom image, e.g.:
+  # repository: ghcr.io/mazmazmaz/juice-shop
+  # tag: add-advanced-vulns
+
+service:
+  type: ClusterIP
+  port: 3000
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: juice.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+# Optional environment variables for Juice Shop
+env: []
+# - name: NODE_ENV
+#   value: "production"
