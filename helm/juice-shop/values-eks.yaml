@@ -1,0 +1,74 @@
+# values-eks.yaml
+# Ready-to-use values for deploying customized Juice Shop on Amazon EKS
+#
+# Usage:
+#   helm upgrade --install juice-shop ./helm/juice-shop \
+#     -f values-eks.yaml \
+#     --namespace juice-lab --create-namespace \
+#     --set image.repository=<account-id>.dkr.ecr.<region>.amazonaws.com/juice-shop-custom \
+#     --set image.tag=latest
+
+replicaCount: 3
+
+image:
+  # Override these with your ECR image
+  repository: <account-id>.dkr.ecr.us-west-2.amazonaws.com/juice-shop-custom
+  tag: latest
+  pullPolicy: Always
+  # imagePullSecrets: []  # Not needed if nodes have ECR access via IAM role
+
+service:
+  type: ClusterIP          # Change to LoadBalancer for quick external access without Ingress
+  port: 3000
+
+ingress:
+  enabled: true
+  className: alb           # Requires AWS Load Balancer Controller
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/healthcheck-path: /
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    # Uncomment and set for HTTPS with ACM
+    # alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-west-2:<account-id>:certificate/<cert-id>
+    # alb.ingress.kubernetes.io/ssl-redirect: '443'
+  hosts:
+    - host: juice.example.com   # Change to your domain or use a wildcard / ALB DNS
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+  # Example for TLS:
+  # tls:
+  #   - secretName: juice-shop-tls
+  #     hosts:
+  #       - juice.example.com
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+# Optional: schedule on specific node groups
+nodeSelector: {}
+# nodeSelector:
+#   nodegroup: app
+
+tolerations: []
+affinity: {}
+
+env: []
+# Example:
+# env:
+#   - name: NODE_ENV
+#     value: production
+
+# Uncomment if you want Horizontal Pod Autoscaler (requires metrics-server)
+# autoscaling:
+#   enabled: true
+#   minReplicas: 2
+#   maxReplicas: 10
+#   targetCPUUtilizationPercentage: 70
