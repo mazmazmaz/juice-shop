@@ -4,7 +4,6 @@
  */
 
 import { type Request, type Response, type NextFunction } from 'express'
-import * as utils from '../lib/utils'
 
 export const validatePromo = () => (req: Request, res: Response, next: NextFunction) => {
   const code = req.query.code as string || req.body.code
@@ -12,8 +11,9 @@ export const validatePromo = () => (req: Request, res: Response, next: NextFunct
     return res.status(400).json({ error: 'No promo code provided' })
   }
   // Vulnerable regex: catastrophic backtracking
+  // Using a pattern that is deliberately slow for demonstration purposes
   // vuln-code-snippet start redosPromoChallenge
-  const promoRegex = /^(a+)+$/
+  const promoRegex = /^(a+)+b$/
   const isValid = promoRegex.test(code)
   // vuln-code-snippet end redosPromoChallenge
   if (isValid) {
